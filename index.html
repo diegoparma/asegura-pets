@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asegura+ Pets | Seguro Veterinario Simple</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-pink: #FF0083;
+            --dark-pink: #DC0073;
+            --darker-pink: #B40060;
+            --coral: #FF6B6B;
+            --soft-coral: #FF8A80;
+            --text-primary: #4A4A4A;
+            --text-secondary: #7B7B7B;
+            --text-tertiary: #9B9B9B;
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F7F7F7;
+            --bg-tertiary: #FCFCFC;
+            --border-light: #ECECEC;
+        }
+
+        body {
+            font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.3;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* HEADER - Minimal */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--primary-pink);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-pink);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .badge {
+            background: #FFF3CD;
+            color: var(--primary-pink);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        /* HERO - Asymmetric & Bold */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: clamp(3rem, 7vw, 6.5rem);
+            line-height: 1.2;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            letter-spacing: -2px;
+        }
+
+        .hero-content p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 100px;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: var(--primary-pink);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-pink);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(255, 0, 131, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-pink);
+            border: 2px solid var(--primary-pink);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-pink);
+            color: white;
+        }
+
+        /* Floating Shape Animation */
+        .hero-visual {
+            position: relative;
+            height: 500px;
+        }
+
+        .floating-shape {
+            position: absolute;
+            animation: float-random 6s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #FFD1E8 0%, #FFF7FB 100%);
+            border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, var(--coral) 0%, var(--soft-coral) 100%);
+            border-radius: 47% 53% 42% 58% / 49% 44% 56% 51%;
+            bottom: 15%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #FFF3CD 0%, #FFE071 100%);
+            border-radius: 38% 62% 55% 45% / 60% 50% 50% 40%;
+            top: 40%;
+            right: 5%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float-random {
+            0%, 100% { 
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% { 
+                transform: translate(20px, -20px) rotate(5deg);
+            }
+            50% { 
+                transform: translate(-15px, 15px) rotate(-3deg);
+            }
+            75% { 
+                transform: translate(15px, 10px) rotate(4deg);
+            }
+        }
+
+        /* HOW IT WORKS - Diagonal Layout */
+        .how-it-works {
+            padding: 8rem 3rem;
+            background: var(--bg-secondary);
+            position: relative;
+        }
+
+        .how-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 900;
+            margin-bottom: 5rem;
+            color: var(--text-primary);
+            letter-spacing: -1.5px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .step {
+            background: white;
+            padding: 3rem;
+            position: relative;
+            border-radius: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .step:nth-child(1) { transform: translateY(0); }
+        .step:nth-child(2) { transform: translateY(0); }
+        .step:nth-child(3) { transform: translateY(0); }
+
+        .step:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .step-number {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--primary-pink);
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            opacity: 0.2;
+        }
+
+        .step h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+
+        .step p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        /* COVERAGE - Masonry-like */
+        .coverage {
+            padding: 8rem 3rem;
+            background: var(--bg-primary);
+        }
+
+        .coverage-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .coverage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .coverage-item {
+            background: var(--bg-tertiary);
+            padding: 2.5rem;
+            border-left: 4px solid var(--primary-pink);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .coverage-item:hover {
+            transform: translateX(10px);
+            box-shadow: -10px 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .coverage-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+
+        .coverage-item p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* NOT COVERED - Simple Text */
+        .not-covered {
+            padding: 8rem 3rem;
+            background: #FFF7FB;
+        }
+
+        .not-covered-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .exclusions-list {
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .exclusion {
+            padding: 2rem 0;
+            border-bottom: 2px solid rgba(255, 0, 131, 0.1);
+        }
+
+        .exclusion h4 {
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 900;
+        }
+
+        .exclusion p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* PLANS - Stacked Cards */
+        .plans {
+            padding: 8rem 3rem;
+            background: var(--bg-primary);
+        }
+
+        .plans-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .plan {
+            background: var(--bg-tertiary);
+            padding: 3rem;
+            border: 3px solid transparent;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .plan.featured {
+            background: var(--primary-pink);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .plan.featured * {
+            color: white !important;
+        }
+
+        .plan:not(.featured):hover {
+            border-color: var(--primary-pink);
+            transform: translateY(-10px);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--darker-pink);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            border-radius: 20px;
+        }
+
+        .plan-name {
+            font-size: 1.2rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .plan-percentage {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 5rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-label {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .plan-features li {
+            padding: 1rem 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 0.95rem;
+        }
+
+        .plan.featured .plan-features li {
+            border-top-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* TRUST - Full Width Color Block */
+        .trust {
+            padding: 8rem 3rem;
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--dark-pink) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .trust-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .trust h2 {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 4rem;
+        }
+
+        .trust-items {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4rem;
+        }
+
+        .trust-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+        }
+
+        .trust-item p {
+            font-size: 1.05rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        /* FAQ - Minimal */
+        .faq {
+            padding: 8rem 3rem;
+            background: var(--bg-secondary);
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 2px solid var(--border-light);
+            padding: 2rem 0;
+        }
+
+        .faq-question {
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-primary);
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-toggle.active {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding-top: 0;
+        }
+
+        .faq-answer.active {
+            max-height: 500px;
+            padding-top: 1.5rem;
+        }
+
+        .faq-answer p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1A1A1A;
+            color: #B7B7B7;
+            padding: 4rem 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 900;
+        }
+
+        .footer-section a,
+        .footer-section p {
+            display: block;
+            margin-bottom: 0.8rem;
+            text-decoration: none;
+            color: #999;
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-pink);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            text-align: center;
+            color: #666;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-visual {
+                height: 300px;
+            }
+
+            .steps,
+            .plans-grid,
+            .trust-items,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .step:nth-child(n) {
+                transform: translateY(0);
+            }
+
+            .plan.featured {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                padding: 1rem 1.5rem;
+            }
+
+            nav {
+                gap: 1.5rem;
+            }
+
+            .hero,
+            .how-it-works,
+            .coverage,
+            .not-covered,
+            .plans,
+            .trust,
+            .faq {
+                padding: 4rem 1.5rem;
+            }
+
+            .coverage-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <a href="#" class="logo">Asegura+ Pets</a>
+            <nav>
+                <a href="#coverage">Qué cubre</a>
+                <a href="#plans">Planes</a>
+                <a href="#faq">FAQ</a>
+                <span class="badge">AR</span>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Seguro de mascotas
+super rápido
+en todo :D</h1>
+                <p>Pagás mensual. Vas al veterinario. Subís la factura. Te reembolsamos rápido.</p>
+                <div class="hero-buttons">
+                    <a href="#plans" class="btn btn-primary">Chequea nuestros planes</a>
+                    <a href="#how" class="btn btn-secondary">Ver cómo funciona</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-shape shape-1"></div>
+                <div class="floating-shape shape-2"></div>
+                <div class="floating-shape shape-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works" id="how">
+        <div class="how-container">
+            <h2 class="section-title">Cómo funciona</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Elegís plan</h3>
+                    <p>Selecciona la cobertura que mejor se adapte a tu mascota y presupuesto en menos de un minuto.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Atendés donde quieras</h3>
+                    <p>Llevá a tu mascota al veterinario de tu confianza. Sin restricciones de red ni complicaciones.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Reembolso rápido</h3>
+                    <p>Subí la factura desde tu celular y recibí el reembolso en 48-72 horas directo a tu cuenta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT IT COVERS -->
+    <section class="coverage" id="coverage">
+        <div class="coverage-container">
+            <h2 class="section-title">Qué cubre</h2>
+            <div class="coverage-grid">
+                <div class="coverage-item">
+                    <h3>Accidentes</h3>
+                    <p>Cobertura completa para lesiones traumáticas y emergencias inesperadas.</p>
+                </div>
+                <div class="coverage-item">
+                    <h3>Enfermedades</h3>
+                    <p>Cobertura médica general según el plan que elijas para tu mascota.</p>
+                </div>
+                <div class="coverage-item">
+                    <h3>Estudios y medicación</h3>
+                    <p>Análisis clínicos, radiografías y medicamentos recetados por el veterinario.</p>
+                </div>
+                <div class="coverage-item">
+                    <h3>Internación y cirugías</h3>
+                    <p>Cobertura completa de internación y procedimientos quirúrgicos necesarios.</p>
+                </div>
+                <div class="coverage-item">
+                    <h3>Teleorientación</h3>
+                    <p>Consultas veterinarias por video las 24 horas, todos los días del año.</p>
+                </div>
+                <div class="coverage-item">
+                    <h3>Emergencias</h3>
+                    <p>Atención de urgencias disponible en cualquier momento y lugar del país.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT'S NOT COVERED -->
+    <section class="not-covered">
+        <div class="not-covered-container">
+            <h2 class="section-title">Qué no cubre</h2>
+            <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 2rem;">Creemos en la transparencia total. Acá te contamos con claridad qué situaciones no están cubiertas:</p>
+            <div class="exclusions-list">
+                <div class="exclusion">
+                    <h4>Preexistencias</h4>
+                    <p>Enfermedades diagnosticadas antes de contratar el seguro. Podés consultar los períodos de cobertura específicos para cada condición.</p>
+                </div>
+                <div class="exclusion">
+                    <h4>Preventivo</h4>
+                    <p>Vacunaciones de rutina y chequeos preventivos anuales (si no están incluidos en tu plan específico).</p>
+                </div>
+                <div class="exclusion">
+                    <h4>Carencias</h4>
+                    <p>Períodos sin cobertura al inicio del seguro: 15-30 días para enfermedades, 0 días para accidentes en planes Plus y Premium.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="plans" id="plans">
+        <div class="plans-container">
+            <h2 class="section-title">Planes</h2>
+            <div class="plans-grid">
+                <div class="plan">
+                    <div class="plan-name">Básico</div>
+                    <div class="plan-percentage">60%</div>
+                    <div class="plan-label">de reembolso</div>
+                    <ul class="plan-features">
+                        <li>Accidentes y enfermedades</li>
+                        <li>Tope anual: $50.000</li>
+                        <li>Deducible: $500</li>
+                        <li>Carencia: 30 días</li>
+                        <li>Soporte por email</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Cotizar</a>
+                </div>
+
+                <div class="plan featured">
+                    <div class="plan-badge">MÁS POPULAR</div>
+                    <div class="plan-name">Plus</div>
+                    <div class="plan-percentage">80%</div>
+                    <div class="plan-label">de reembolso</div>
+                    <ul class="plan-features">
+                        <li>Todo lo de Básico</li>
+                        <li>Estudios y medicación</li>
+                        <li>Internación y cirugías</li>
+                        <li>Tope anual: $100.000</li>
+                        <li>Deducible: $250</li>
+                        <li>Carencia: 15 días</li>
+                        <li>Soporte WhatsApp</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary">Cotizar</a>
+                </div>
+
+                <div class="plan">
+                    <div class="plan-name">Premium</div>
+                    <div class="plan-percentage">90%</div>
+                    <div class="plan-label">de reembolso</div>
+                    <ul class="plan-features">
+                        <li>Todo lo de Plus</li>
+                        <li>Teleorientación 24/7</li>
+                        <li>Tope anual: $150.000</li>
+                        <li>Deducible: $100</li>
+                        <li>Sin carencia accidentes</li>
+                        <li>Reembolso prioritario</li>
+                        <li>Gestor personal</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Cotizar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST SECTION -->
+    <section class="trust">
+        <div class="trust-container">
+            <h2>¿Por qué Asegura+ Pets?</h2>
+            <div class="trust-items">
+                <div class="trust-item">
+                    <h3>Sin letra chica</h3>
+                    <p>Términos claros y simples. Todo lo que necesitás saber, de forma transparente y directa.</p>
+                </div>
+                <div class="trust-item">
+                    <h3>Sin red obligatoria</h3>
+                    <p>Elegí cualquier veterinaria en todo el país. Te reembolsamos sin importar dónde atiendas.</p>
+                </div>
+                <div class="trust-item">
+                    <h3>Soporte por WhatsApp</h3>
+                    <p>Consultá tus dudas cuando quieras. Respuestas rápidas, amigables y sin vueltas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="faq-container">
+            <h2 class="section-title">Preguntas frecuentes</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>¿Cuándo me pagan el reembolso?</span>
+                    <span class="faq-toggle">−</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Procesamos los reembolsos en 48 a 72 horas hábiles desde que recibimos tu factura en nuestra plataforma. Enviamos el dinero directamente a tu cuenta bancaria registrada.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>¿Qué pasa si voy a cualquier veterinaria?</span>
+                    <span class="faq-toggle">−</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Perfecto. Podés ir a cualquier veterinaria registrada en el país. No tenemos red obligatoria. Solo subí la factura y te reembolsamos según tu plan.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>¿Cómo funcionan deducibles y topes?</span>
+                    <span class="faq-toggle">−</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>Deducible:</strong> Monto que pagás de tu bolsillo por cada reclamo. Luego te reembolsamos el porcentaje según tu plan (60%, 80% o 90%).<br><br><strong>Tope anual:</strong> Máximo que podemos pagar en un año. Una vez alcanzado, no hay más reembolsos ese año.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>¿Qué es una carencia?</span>
+                    <span class="faq-toggle">−</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Es un período sin cobertura desde que contratás. Varía según el tipo de enfermedad (15-30 días) o tipo de plan (0 días para accidentes en Plus y Premium). Pasado ese tiempo, estás completamente protegido.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>¿Cómo contratar?</span>
+                    <span class="faq-toggle">−</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Es simple: ingresá los datos de tu mascota (edad, raza), elegí un plan y completá el proceso en menos de 60 segundos. Podés empezar a disfrutar de la cobertura inmediatamente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Asegura+ Pets</h3>
+                <p>Seguro veterinario simple y accesible para todas las mascotas de Argentina.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <a href="https://wa.me/5491123456789">WhatsApp</a>
+                <a href="mailto:hola@asegurapets.com">Email</a>
+                <p>Lun-Vie 9am-6pm</p>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <a href="#">Términos y condiciones</a>
+                <a href="#">Política de privacidad</a>
+                <a href="#">Preguntas frecuentes</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Asegura+ Pets. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-answer').forEach(item => {
+                if (item !== answer) {
+                    item.classList.remove('active');
+                    item.previousElementSibling.querySelector('.faq-toggle').textContent = '−';
+                }
+            });
+            
+            // Toggle current
+            answer.classList.toggle('active');
+            toggle.textContent = answer.classList.contains('active') ? '+' : '−';
+        }
+    </script>
+</body>
+</html>
